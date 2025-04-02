@@ -16,17 +16,14 @@ using System.Windows.Shapes;
 
 namespace MedTrackApp
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         private readonly ApiService _apiService;
 
-        public MainWindow()
+        public MainWindow(ApiService apiService)
         {
             InitializeComponent();
-            _apiService = new ApiService();
+            _apiService = apiService ?? throw new ArgumentNullException(nameof(apiService));
         }
 
         private async void FindPatientButton_Click(object sender, RoutedEventArgs e)

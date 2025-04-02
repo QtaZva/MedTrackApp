@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MedTrackApp.Models
 {
-    internal class Patient
+    public class Patient
     {
         public string Id { get; set; }
         public string Name { get; set; }
