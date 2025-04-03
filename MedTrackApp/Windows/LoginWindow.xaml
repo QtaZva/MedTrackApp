@@ -5,25 +5,152 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MedTrackApp.Windows"
         mc:Ignorable="d"
-        Title="Вход" Height="300" Width="400">
-    <Grid Margin="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+        Title="Вход/Регистрация" Height="300" Width="450"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+    <Border CornerRadius="15" BorderBrush="#E0E0E0" BorderThickness="1">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F5F7FA" Offset="0"/>
+                <GradientStop Color="#E8ECEF" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="#4A90E2" CornerRadius="15,15,0,0" MouseLeftButtonDown="Border_MouseLeftButtonDown">
+                <Grid>
+                    <TextBlock Text="Вход/Регистрация" Foreground="White" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="MinimizeButton" Content="_" Width="30" Height="30" Click="MinimizeButton_Click" 
+                                Background="Transparent" Foreground="White" BorderThickness="0" FontSize="14"/>
+                        <Button x:Name="CloseButton" Content="X" Width="30" Height="30" Click="CloseButton_Click" 
+                                Background="Transparent" Foreground="White" BorderThickness="0" FontSize="14"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <TabControl Grid.Row="1" Margin="10" Background="Transparent" BorderThickness="0">
+                <TabControl.Resources>
+                    <Style TargetType="TabItem">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="TabItem">
+                                    <Border x:Name="Border" Margin="0,0,10,0" Padding="10,5" Background="Transparent" CornerRadius="5">
+                                        <ContentPresenter x:Name="ContentSite" VerticalAlignment="Center" HorizontalAlignment="Center" ContentSource="Header"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="Border" Property="Background" Value="#4A90E2"/>
+                                            <Setter TargetName="Border" Property="TextBlock.Foreground" Value="White"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="False">
+                                            <Setter TargetName="Border" Property="Background" Value="#E0E0E0"/>
+                                            <Setter TargetName="Border" Property="TextBlock.Foreground" Value="#333333"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    <Style TargetType="TextBox">
+                        <Setter Property="Padding" Value="5"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="BorderBrush" Value="#CCCCCC"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="TextBox">
+                                    <Border Background="{TemplateBinding Background}" 
+                                            BorderBrush="{TemplateBinding BorderBrush}" 
+                                            BorderThickness="{TemplateBinding BorderThickness}" 
+                                            CornerRadius="5">
+                                        <ScrollViewer x:Name="PART_ContentHost"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    <Style TargetType="PasswordBox">
+                        <Setter Property="Padding" Value="5"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="BorderBrush" Value="#CCCCCC"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="PasswordBox">
+                                    <Border Background="{TemplateBinding Background}" 
+                                            BorderBrush="{TemplateBinding BorderBrush}" 
+                                            BorderThickness="{TemplateBinding BorderThickness}" 
+                                            CornerRadius="5">
+                                        <ScrollViewer x:Name="PART_ContentHost"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="#4A90E2"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Padding" Value="10,5"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#357ABD"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter Property="Background" Value="#2A6099"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </TabControl.Resources>
+                <TabItem Header="Вход">
+                    <Grid Margin="20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
 
-        <TextBlock Text="Email" Grid.Row="0" Margin="0,0,0,5"/>
-        <TextBox x:Name="EmailTextBox" Grid.Row="1" Margin="0,0,0,10"/>
+                        <TextBlock Text="Email" Grid.Row="0" Margin="0,0,0,5" Foreground="#333333"/>
+                        <TextBox x:Name="EmailTextBox" Grid.Row="1" Margin="0,0,0,10"/>
 
-        <TextBlock Text="Пароль" Grid.Row="2" Margin="0,0,0,5"/>
-        <PasswordBox x:Name="PasswordBox" Grid.Row="3" Margin="0,0,0,20"/>
+                        <TextBlock Text="Пароль" Grid.Row="2" Margin="0,0,0,5" Foreground="#333333"/>
+                        <PasswordBox x:Name="PasswordBox" Grid.Row="3" Margin="0,0,0,20"/>
 
-        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center">
-            <Button Content="Войти" Click="LoginButton_Click" Width="100" Margin="0,0,10,0"/>
-            <Button Content="Регистрация" Click="RegisterButton_Click" Width="100"/>
-        </StackPanel>
-    </Grid>
+                        <Button Grid.Row="4" Content="Войти" Click="LoginButton_Click" Width="120" Height="30" HorizontalAlignment="Center"/>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Регистрация">
+                    <Grid Margin="20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Email" Grid.Row="0" Margin="0,0,0,5" Foreground="#333333"/>
+                        <TextBox x:Name="RegEmailTextBox" Grid.Row="1" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Пароль" Grid.Row="2" Margin="0,0,0,5" Foreground="#333333"/>
+                        <PasswordBox x:Name="RegPasswordBox" Grid.Row="3" Margin="0,0,0,20"/>
+
+                        <Button Grid.Row="4" Content="Зарегистрироваться" Click="RegisterButton_Click" Width="150" Height="30" HorizontalAlignment="Center"/>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Border>
 </Window>
