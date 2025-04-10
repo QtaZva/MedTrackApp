@@ -1,0 +1,31 @@
+﻿<Page x:Class="MedTrackApp.Pages.ProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:MedTrackApp"
+      mc:Ignorable="d" 
+      Title="ProfilePage">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Мой профиль" FontSize="24" Foreground="#333333" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Редактировать" Width="120" Margin="0,0,10,0" Height="30" Click="EditProfile_Click"/>
+            <Button Content="Выйти" Width="70" Margin="0,0,10,0" Height="30" Click="ExitProfile_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" x:Name="ProfileDetails">
+            <TextBlock x:Name="NameTextBlock" Text="Ivan Ivanov" FontSize="16" Margin="0,0,0,5" Visibility="Collapsed"/>
+            <TextBlock x:Name="SpecializationTextBlock" Text="TEST" FontSize="16" Margin="0,0,0,5" Visibility="Collapsed"/>
+            <TextBlock x:Name="PhoneTextBlock" Text="+ 7 777 77777 7777" FontSize="16" Margin="0,0,0,5" Visibility="Collapsed"/>
+            <TextBlock x:Name="DepartmentTextBlock" Text="Test Departmet" FontSize="16" Margin="0,0,0,5" Visibility="Collapsed"/>
+            <TextBlock x:Name="EmailTextBlock" Text="test@email.com" FontSize="16" Margin="0,0,0,5"/>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Windows;
 using MedTrackApp.Classes;
 
@@ -50,26 +51,62 @@ namespace MedTrackApp.Windows
                 return;
             }
 
+            if (!ValidatePassword(password))
+            {
+                return;
+            }
+
             try
             {
                 var response = await _apiService.RegisterAsync(email, password);
                 MessageBox.Show(response, "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-                Close();
+                RegEmailTextBox.Text = string.Empty;
+                RegPasswordBox.Password = string.Empty;
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка регистрации: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+        private bool ValidatePassword(string password)
+        {
+            if (password.Length < 8)
+            {
+                MessageBox.Show("Пароль должен быть не менее 8 символов.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
+            }
+
+            if (!password.Any(char.IsDigit))
+            {
+                MessageBox.Show("Добавьте хотя бы одну цифру.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
+            }
+
+            if (!password.Any(char.IsUpper) || !password.Any(char.IsLower))
+            {
+                MessageBox.Show("Используйте заглавные и строчные буквы.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
+            }
+
+            if (!password.Any(ch => !char.IsLetterOrDigit(ch)))
+            {
+                MessageBox.Show("Добавьте спецсимвол (например, !@#$%).", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
+            }
+
+            return true;
+        }
 
         private void Border_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             DragMove();
         }
+
         private void MinimizeButton_Click(object sender, RoutedEventArgs e)
         {
             WindowState = WindowState.Minimized;
         }
+
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             Close();

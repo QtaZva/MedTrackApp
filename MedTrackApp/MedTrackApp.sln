@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedTrackApp", "MedTrackApp.csproj", "{FFCE5665-6BB9-4E45-AAAA-6E80741C2609}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FFCE5665-6BB9-4E45-AAAA-6E80741C2609}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFCE5665-6BB9-4E45-AAAA-6E80741C2609}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFCE5665-6BB9-4E45-AAAA-6E80741C2609}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFCE5665-6BB9-4E45-AAAA-6E80741C2609}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {290FE752-F0F4-46B6-BD8F-3E5F319781A1}
+	EndGlobalSection
+EndGlobal

@@ -5,10 +5,66 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MedTrackApp"
         mc:Ignorable="d"
-        Title="MedTrack" Height="450" Width="800">
-    <StackPanel Margin="20">
-        <TextBox x:Name="PatientIdTextBox" Width="200" Margin="0,0,0,10"/>
-        <Button Content="Найти пациента" Click="FindPatientButton_Click" Width="200" />
-        <TextBlock x:Name="PatientInfoTextBlock" TextWrapping="Wrap" Margin="0,20,0,0" />
-    </StackPanel>
+        Title="MedTrack" Height="450" Width="800"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+    <Border CornerRadius="15" BorderBrush="#E0E0E0" BorderThickness="1">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F5F7FA" Offset="0"/>
+                <GradientStop Color="#E8ECEF" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="#4A90E2" CornerRadius="15,15,0,0" MouseLeftButtonDown="Border_MouseLeftButtonDown">
+                <Grid>
+                    <TextBlock Text="MedTrack" Foreground="White" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="MinimizeButton" Content="_" Width="30" Height="30" Click="MinimizeButton_Click" 
+                                Background="Transparent" Foreground="White" BorderThickness="0" FontSize="14"/>
+                        <Button x:Name="CloseButton" Content="X" Width="30" Height="30" Click="CloseButton_Click" 
+                                Background="Transparent" Foreground="White" BorderThickness="0" FontSize="14"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Border Grid.Row="1" Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+                <Grid Margin="10,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" MouseLeftButtonDown="Logo_MouseLeftButtonDown" Cursor="Hand">
+                        <Grid Width="40" Height="40" Margin="5,0">
+                            <Ellipse Fill="#4A90E2">
+                                <Ellipse.Effect>
+                                    <DropShadowEffect BlurRadius="5" ShadowDepth="2" Opacity="0.3"/>
+                                </Ellipse.Effect>
+                            </Ellipse>
+                            <Image Source="/Icons/MainWindowIcon.png" Stretch="Uniform" Margin="1 0 0 0" Width="34" Height="34"/>
+                        </Grid>
+                        <TextBlock Text="MedTrack" FontSize="24" FontWeight="Bold" Foreground="#4A90E2" 
+               VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <TextBlock x:Name="PatientsLink" Text="Пациенты" Margin="0,0,20,0" Foreground="#333333" FontSize="14" Cursor="Hand" 
+                                   MouseLeftButtonDown="PatientsLink_MouseLeftButtonDown"/>
+                        <TextBlock x:Name="AppointmentsLink" Text="Приемы" Margin="0,0,20,0" Foreground="#333333" FontSize="14" Cursor="Hand" 
+                                   MouseLeftButtonDown="AppointmentsLink_MouseLeftButtonDown"/>
+                        <TextBlock x:Name="ProfileLink" Text="Профиль" Margin="0,0,20,0" Foreground="#333333" FontSize="14" Cursor="Hand" 
+                                   MouseLeftButtonDown="ProfileLink_MouseLeftButtonDown"/>
+                        <TextBlock x:Name="AdminLink" Text="Админ" Margin="0,0,10,0" Foreground="#333333" FontSize="14" Cursor="Hand" 
+                                   Visibility="Collapsed" MouseLeftButtonDown="AdminLink_MouseLeftButtonDown"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            
+            <Frame Grid.Row="2" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+        </Grid>
+    </Border>
 </Window>
