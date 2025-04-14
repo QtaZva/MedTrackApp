@@ -1,17 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using MedTrackApp.Classes;
 using MedTrackApp.Models;
 using MedTrackApp.Windows;
@@ -33,9 +24,9 @@ namespace MedTrackApp.Pages
             {
                 var doctors = await _apiService.GetDoctorsAsync();
                 if (filter != null)
-                    DoctorsList.ItemsSource = doctors.Where(p => p.Name.Contains(filter));
+                    DoctorsList.ItemsSource = doctors.Where(p => p.Name.Contains(filter) && p.Id != "67f7fc10d244341ab774fa79");
                 else
-                    DoctorsList.ItemsSource = doctors;
+                    DoctorsList.ItemsSource = doctors.Where(d => d.Id != "67f7fc10d244341ab774fa79");
             }
             catch (Exception ex)
             {

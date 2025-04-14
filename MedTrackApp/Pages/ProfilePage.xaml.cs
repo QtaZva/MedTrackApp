@@ -41,6 +41,8 @@ namespace MedTrackApp.Pages
                         SpecializationTextBlock.Visibility = Visibility.Visible;
                         PhoneTextBlock.Visibility = Visibility.Visible;
                         DepartmentTextBlock.Visibility = Visibility.Visible;
+
+                        EditButton.Visibility = Visibility.Visible;
                     }
                 }
             }

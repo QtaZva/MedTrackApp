@@ -16,7 +16,7 @@
         <TextBlock Text="Мой профиль" FontSize="24" Foreground="#333333" Margin="0,0,0,10"/>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
-            <Button Content="Редактировать" Width="120" Margin="0,0,10,0" Height="30" Click="EditProfile_Click"/>
+            <Button Visibility="Collapsed" x:Name="EditButton" Content="Редактировать" Width="120" Margin="0,0,10,0" Height="30" Click="EditProfile_Click"/>
             <Button Content="Выйти" Width="70" Margin="0,0,10,0" Height="30" Click="ExitProfile_Click"/>
         </StackPanel>
 
