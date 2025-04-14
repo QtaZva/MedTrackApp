@@ -11,6 +11,7 @@ namespace MedTrackApp.Pages
     {
         private readonly ApiService _apiService;
         private User _currentUser;
+        private Doctor _doctor;
 
         public ProfilePage(ApiService apiService)
         {
@@ -28,13 +29,13 @@ namespace MedTrackApp.Pages
 
                 if (_currentUser.Role == "Doctor")
                 {
-                    var doctor = await _apiService.GetDoctorByIdAsync(_currentUser.DoctorId);
-                    if (doctor != null)
+                    _doctor = await _apiService.GetDoctorByIdAsync(_currentUser.DoctorId);
+                    if (_doctor != null)
                     {
-                        NameTextBlock.Text = $"ФИО: {doctor.Name}";
-                        SpecializationTextBlock.Text = $"Специализация: {doctor.Specialization}";
-                        PhoneTextBlock.Text = $"Телефон: {doctor.Phone}";
-                        DepartmentTextBlock.Text = $"Отделение: {doctor.Department}";
+                        NameTextBlock.Text = $"ФИО: {_doctor.Name}";
+                        SpecializationTextBlock.Text = $"Специализация: {_doctor.Specialization}";
+                        PhoneTextBlock.Text = $"Телефон: {_doctor.Phone}";
+                        DepartmentTextBlock.Text = $"Отделение: {_doctor.Department}";
 
                         NameTextBlock.Visibility = Visibility.Visible;
                         SpecializationTextBlock.Visibility = Visibility.Visible;
@@ -53,7 +54,7 @@ namespace MedTrackApp.Pages
         {
             if (_currentUser != null)
             {
-                var window = new EditProfileWindow(_apiService, _currentUser);
+                var window = new EditProfileWindow(_apiService, _currentUser, _doctor, false);
                 if (window.ShowDialog() == true)
                 {
                     LoadProfile();
