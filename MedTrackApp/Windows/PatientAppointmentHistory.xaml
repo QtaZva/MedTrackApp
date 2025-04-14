@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:MedTrackApp.Windows"
         mc:Ignorable="d"
         Title="PatientAppointmentHistory" Height="450" Width="500"
-        WindowStyle="None" AllowsTransparency="True">
+        WindowStyle="None" AllowsTransparency="True" Icon="/Icons/MainWindowIcon.png">
     <Border CornerRadius="15" BorderBrush="#E0E0E0" BorderThickness="1">
         <Border.Background>
             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -37,6 +37,7 @@
                         <GridViewColumn Header="Доктор" DisplayMemberBinding="{Binding DoctorName}" Width="150"/>
                         <GridViewColumn Header="Дата" DisplayMemberBinding="{Binding Date, StringFormat=dd.MM.yyyy HH:mm}" Width="150"/>
                         <GridViewColumn Header="Статус" DisplayMemberBinding="{Binding Status}" Width="100"/>
+                        <GridViewColumn Header="Результат" DisplayMemberBinding="{Binding Result}" Width="100"/>
                     </GridView>
                 </ListView.View>
             </ListView>

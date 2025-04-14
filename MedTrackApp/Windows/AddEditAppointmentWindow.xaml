@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:MedTrackApp"
         mc:Ignorable="d"
         Title="Прием" Height="400" Width="450"
-        WindowStyle="None" AllowsTransparency="True" Background="Transparent" WindowStartupLocation="CenterScreen">
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" WindowStartupLocation="CenterScreen" Icon="/Icons/MainWindowIcon.png">
     <Border CornerRadius="15" BorderBrush="#E0E0E0" BorderThickness="1">
         <Border.Background>
             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
